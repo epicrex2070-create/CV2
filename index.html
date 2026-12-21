@@ -18,6 +18,7 @@
     <button onclick="addBlock('output')">＋ Output</button>
     <button onclick="runGraph()">▶ Run</button>
     <button onclick="stopGraph()">■ Stop</button>
+    <button onclick="clearGraph()">Clear</button>
   </div>
 </header>
 
@@ -29,7 +30,9 @@
     <button onclick="addBlock('value')">Values</button>
     <button onclick="addBlock('output')">Outputs</button>
     <p>Drag blocks around.</p>
-    <p>Drag orange ports to connect wires.</p>
+    <p>Configure any block.</p>
+    <p>Orange = execution</p>
+    <p>Purple = values</p>
   </aside>
 
   <section id="workspace">
@@ -38,10 +41,35 @@
   </section>
 
   <section id="stage">
-    <h3>STAGE</h3>
-    <iframe src="https://turbowarp.org/embed" title="TurboWarp Player"></iframe>
+    <h3>OUTPUT</h3>
+    <div id="console"></div>
   </section>
 </main>
+
+<div id="configure" class="modal hidden">
+  <div class="modal-content">
+    <h2>Configure Block</h2>
+
+    <label>Block Name</label>
+    <input id="cfgName">
+
+    <label>Block Type</label>
+    <select id="cfgType" disabled>
+      <option value="event">Event</option>
+      <option value="exec">Logic</option>
+      <option value="value">Value</option>
+      <option value="output">Output</option>
+    </select>
+
+    <div id="cfgOptions"></div>
+
+    <div class="modal-buttons">
+      <button onclick="saveConfig()">Save</button>
+      <button onclick="closeConfig()">Cancel</button>
+      <button onclick="deleteConfiguredBlock()">Delete</button>
+    </div>
+  </div>
+</div>
 
 <script src="script.js"></script>
 </body>
