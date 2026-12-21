@@ -1,0 +1,48 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CV2 Scratch Studio</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="logo">CV2 <span>SCRATCH STUDIO</span></div>
+  <div class="toolbar">
+    <button onclick="addBlock('event')">＋ Event</button>
+    <button onclick="addBlock('exec')">＋ Logic</button>
+    <button onclick="addBlock('value')">＋ Value</button>
+    <button onclick="addBlock('output')">＋ Output</button>
+    <button onclick="runGraph()">▶ Run</button>
+    <button onclick="stopGraph()">■ Stop</button>
+  </div>
+</header>
+
+<main>
+  <aside>
+    <h3>BLOCKS</h3>
+    <button onclick="addBlock('event')">Events</button>
+    <button onclick="addBlock('exec')">Execution</button>
+    <button onclick="addBlock('value')">Values</button>
+    <button onclick="addBlock('output')">Outputs</button>
+    <p>Drag blocks around.</p>
+    <p>Drag orange ports to connect wires.</p>
+  </aside>
+
+  <section id="workspace">
+    <svg id="wires"></svg>
+    <div id="blocks"></div>
+  </section>
+
+  <section id="stage">
+    <h3>STAGE</h3>
+    <iframe src="https://turbowarp.org/embed" title="TurboWarp Player"></iframe>
+  </section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
